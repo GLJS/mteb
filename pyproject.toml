@@ -132,6 +132,7 @@ timm = ["timm>=1.0.15,<1.1.0"]
 presonance-metric-vision = ["timm==1.0.22"]
 radio = ["timm>=1.0.15,<1.1.0", "einops>=0.8.0", "transformers>=4.57.0,<5.0.0"]
 open_clip_torch = ["open_clip_torch==2.31.0"]
+clap2 = ["open_clip_torch>=4.2.2", "soundfile>=0.12.1"]
 nomic = ["einops>=0.8.1"]
 ark = ["volcengine-python-sdk[ark]==3.0.2", "tiktoken>=0.8.0"]
 colpali_engine = ["colpali_engine>=0.3.12"]
@@ -620,6 +621,10 @@ conflicts = [
         { extra = "chopper" }, # chopper-rag needs transformers>=4.48
         { extra = "hyper3-embed" }, # Gemma 4 E2B + ST v6 custom module
         { extra = "sentence-transformers-v6" },
+    ],
+    [
+        { extra = "open_clip_torch" }, # pins open_clip_torch==2.31.0, CLAP2 needs >=4.2.2
+        { extra = "clap2" },
     ],
 ]
 
